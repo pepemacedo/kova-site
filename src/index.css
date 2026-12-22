@@ -71,6 +71,18 @@ body::before {
   .botao-claro { background: var(--color-musgo-claro); color: var(--color-tinta); }
   .botao-claro::before { background: var(--color-osso); }
 
+  /* WhatsApp sempre à mão; o contorno Osso separa o botão de fundos escuros */
+  .whats-flutuante { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); height: 58px; min-width: 58px; gap: 11px; border: 2px solid var(--color-osso); box-shadow: 0 16px 30px -14px rgba(20, 24, 29, .75); transition: transform .4s cubic-bezier(.2, .7, .2, 1), opacity .3s, box-shadow .3s; }
+  .whats-flutuante:hover { box-shadow: 0 20px 34px -14px rgba(20, 24, 29, .85); }
+  .whats-oculto { opacity: 0; transform: translateY(90px); pointer-events: none; }
+  @media (min-width: 768px) { .whats-flutuante { right: 28px; bottom: 26px; padding: 0 24px 0 19px; } }
+
+  .passo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; background: var(--color-tinta); color: var(--color-musgo-claro); font-size: 20px; font-weight: 600; }
+
+  /* site de exemplo do "depois": --u é a unidade de tamanho dos textos (maior no celular) */
+  .maquete { --u: 2.25cqw; }
+  @media (min-width: 640px) { .maquete { --u: 1cqw; } }
+
   /* link com traço que se redesenha no hover */
   .link-traco { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); }
   .link-traco:hover { background-size: 0 1px; background-position: 100% 100%; }

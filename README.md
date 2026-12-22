@@ -1,6 +1,6 @@
 # Kova Technologies: protótipo do site
 
-Página da Kova Technologies, que faz sites e links de bio para profissionais da saúde.
+Página da Kova Technologies, que cria sites e páginas de link na bio para profissionais da saúde.
 Feita em React + TypeScript + Tailwind CSS 4 (Vite), com desenvolvimento assistido por IA (Claude Code).
 
 ## Destaques

@@ -5,7 +5,7 @@ type Estado = "topo" | "capsula" | "recolhida";
 
 const LARGURA: Record<Estado, string> = {
   topo: "min(100% - 24px, 1152px)",
-  capsula: "min(100% - 24px, 520px)",
+  capsula: "min(100% - 24px, 640px)",
   recolhida: "min(100% - 24px, 58px)",
 };
 
@@ -47,12 +47,13 @@ export default function Navbar() {
           <Monograma className="size-9 shrink-0 transition-transform duration-500 group-hover:-rotate-12" />
           <span className={`flex pl-3 transition-opacity duration-200 ${recolhida ? "opacity-0" : ""}`}>
             Kova
-            <span className={`overflow-hidden whitespace-pre transition-[max-width,opacity] duration-500 ${estado === "topo" ? "max-w-40" : "max-w-0 opacity-0"}`}> Technologies</span>
+            <span className={`max-[359px]:hidden overflow-hidden whitespace-pre transition-[max-width,opacity] duration-500 ${estado === "topo" ? "max-w-40" : "max-w-0 opacity-0"}`}> Technologies</span>
           </span>
         </a>
         <nav aria-label="Principal" className={`ml-auto flex shrink-0 items-center gap-5 pl-5 text-[16px] font-medium transition-opacity duration-200 ${recolhida ? "pointer-events-none opacity-0" : ""}`}>
+          <a href="#como-funciona" className="link-traco hidden md:inline">Como funciona</a>
+          <a href="#portfolio" className="link-traco hidden sm:inline">Exemplos</a>
           <a href="#conselhos" className="link-traco hidden sm:inline">Conselhos</a>
-          <a href="#portfolio" className="link-traco hidden sm:inline">Portfólio</a>
           <a href="#duvidas" className="link-traco hidden sm:inline">Dúvidas</a>
           <a href="#contato" className="botao botao-musgo h-10 px-5 text-[16px]">Contato</a>
         </nav>

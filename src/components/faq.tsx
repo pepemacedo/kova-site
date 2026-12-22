@@ -5,7 +5,7 @@ type Item = { pergunta: string; resposta: string };
 const FAZEMOS: Item[] = [
   { pergunta: "Vocês atendem só a área da saúde?", resposta: "Sim. É a nossa especialidade, e temos profissionais da saúde na equipe que conhecem as regras de divulgação dos conselhos." },
   { pergunta: "Vocês fazem o site inteiro?", resposta: "Sim. Organizamos suas ideias, montamos a estrutura e entregamos o site pronto para computador e celular." },
-  { pergunta: "O que é um link de bio?", resposta: "É uma página curta para o seu perfil do Instagram, com contatos e botões em um lugar só." },
+  { pergunta: "O que é um link na bio?", resposta: "É uma página curta para o seu perfil do Instagram, com contatos e botões em um lugar só." },
   { pergunta: "Preciso chegar com tudo definido?", resposta: "Não. Pode mandar do jeito que está, a gente organiza com você." },
   { pergunta: "Dá para ter botão de agendamento?", resposta: "Sim. Ele pode levar ao seu WhatsApp ou à agenda online que você já usa." },
 ];
@@ -15,7 +15,7 @@ const NAO_FAZEMOS: Item[] = [
   { pergunta: "Vocês garantem mais clientes?", resposta: "Não. Um site claro facilita o contato de quem procura você, mas ninguém pode garantir quantas pessoas vão chamar." },
   { pergunta: "Vocês publicam antes e depois ou promessa de cura?", resposta: "Não. Mesmo quando o conselho permite imagens com condições, preferimos explicar o atendimento sem prometer resultado." },
   { pergunta: "Vocês criam depoimentos?", resposta: "Não. Só entram avaliações reais, de quem já foi atendido por você." },
-  { pergunta: "Vocês cuidam do Instagram ou de anúncios?", resposta: "Não. Nosso trabalho é o site e o link de bio." },
+  { pergunta: "Vocês cuidam do Instagram ou de anúncios?", resposta: "Não. Nosso trabalho é o site e o link na bio." },
 ];
 
 function Coluna({ titulo, itens, className }: { titulo: string; itens: Item[]; className: string }) {

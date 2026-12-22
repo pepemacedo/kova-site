@@ -1,6 +1,6 @@
 import Monograma from "@/components/monograma";
+import { WHATSAPP } from "@/contato";
 
-const WHATSAPP = `https://wa.me/5511943562195?text=${encodeURIComponent("Olá! Vi o site da Kova e quero conversar.")}`;
 const CANAIS = [
   { nome: "WhatsApp", valor: "(11) 94356-2195", href: WHATSAPP, externo: true },
   { nome: "E-mail", valor: "kovatecnologias@outlook.com", href: "mailto:kovatecnologias@outlook.com", externo: false },
@@ -16,18 +16,18 @@ export default function Rodape() {
         <path d="M92 0 22 100l70 100" fill="none" stroke="#435C4D" strokeWidth="38" strokeMiterlimit="10" />
       </svg>
 
-      <h2 className="-ml-[.05em] text-[19.5vw] leading-[1.12] font-semibold tracking-[-.05em] md:text-[clamp(72px,min(14.2vw,20svh),210px)]">
-        Obrigado
-        <br />& até logo.
+      <h2 className="-ml-[.05em] text-[16.6vw] leading-[1.12] whitespace-nowrap font-semibold tracking-[-.05em] md:text-[clamp(72px,min(14.2vw,20svh),210px)]">
+        Vamos criar
+        <br />seu site?
       </h2>
-      <a href="#inicio" aria-label="Voltar ao início" className="group absolute top-[calc(120px+43.7vw)] right-5 grid size-[52px] place-items-center rounded-full border-[1.5px] border-osso transition-colors duration-300 hover:bg-osso hover:text-tinta md:top-14 md:right-14">
+      <a href="#inicio" aria-label="Voltar ao início" className="group absolute top-[calc(120px+37.2vw)] right-5 grid size-[52px] place-items-center rounded-full border-[1.5px] border-osso transition-colors duration-300 hover:bg-osso hover:text-tinta md:top-14 md:right-14">
         <svg aria-hidden viewBox="0 0 24 24" className="size-[22px] fill-none stroke-current stroke-2 transition-transform duration-300 group-hover:-translate-y-1">
           <path d="M12 20V4m-7 7 7-7 7 7" />
         </svg>
       </a>
 
       <div className="mt-auto pt-28 md:pt-12">
-        <p className="text-[20px] leading-[1.35]">Tem uma ideia solta? Manda do jeito que está, a gente organiza com você.</p>
+        <p className="text-[20px] leading-[1.35]">Mande uma mensagem contando sua profissão e o que você precisa. Pode ser do jeito que está.</p>
         <ul className="mt-6 border-t border-osso/35">
           {CANAIS.map((c) => (
             <li key={c.nome} className="border-b border-osso/35 last:border-b-0">

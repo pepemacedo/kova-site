@@ -23,7 +23,7 @@ const PROJETOS: Projeto[] = [
   { nome: "Fisioterapia", frase: "Movimento acompanhado de perto.", tema: CLARO, modelo: "foto" },
   { nome: "Psicologia", frase: "Um espaço para falar no seu tempo.", tema: MUSGO, modelo: "retrato" },
   { nome: "Odontologia", frase: "Cada etapa do cuidado, bem explicada.", tema: PEDRA, modelo: "lista" },
-  { nome: "Link de bio", frase: "Seus contatos em um lugar só.", tema: ARDOSIA, modelo: "bio" },
+  { nome: "Link na bio", frase: "Seus contatos em um lugar só.", tema: ARDOSIA, modelo: "bio" },
   { nome: "Medicina", frase: "Consulta com hora marcada e tempo de conversa.", tema: CLARO, modelo: "retrato" },
   { nome: "Nutrição", frase: "Alimentação que cabe na sua rotina.", tema: MUSGO, modelo: "foto" },
   { nome: "Enfermagem", frase: "Cuidado em casa, com horário combinado.", tema: PEDRA, modelo: "bio" },
@@ -173,7 +173,7 @@ export default function Portfolio() {
     <section id="portfolio" className="portfolio scroll-mt-20 px-3 pb-24 md:px-5 md:pb-32">
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-tinta pt-12 pb-9 text-osso shadow-funda md:pt-16 md:pb-11">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-14">
-          <h2 className="text-[34px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">Modelos de site para cada área da saúde.</h2>
+          <h2 className="text-[34px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">Exemplos de site para cada área da saúde.</h2>
           <p className="text-osso/75">Consultório, clínica ou atendimento online. Cada um com estrutura clara e contato a um toque.</p>
         </div>
 
