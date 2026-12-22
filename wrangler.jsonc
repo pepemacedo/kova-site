@@ -1,0 +1,14 @@
+{
+  // Hospedagem do site estático na Cloudflare: npm run build && npx wrangler deploy
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "kovatechnologies",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "kovatechnologies.com.br", "custom_domain": true },
+    { "pattern": "www.kovatechnologies.com.br", "custom_domain": true }
+  ],
+  // só o domínio oficial fica no ar
+  "workers_dev": false,
+  "preview_urls": false
+}

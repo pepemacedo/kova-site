@@ -25,3 +25,6 @@ dist-ssr
 
 # configuração local do app
 .claude/
+
+# cache local da Cloudflare
+.wrangler/
