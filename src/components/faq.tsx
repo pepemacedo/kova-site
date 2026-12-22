@@ -3,8 +3,8 @@ import { useEffect, useRef } from "react";
 type Item = { pergunta: string; resposta: string };
 
 const FAZEMOS: Item[] = [
-  { pergunta: "Vocês atendem só a área da saúde?", resposta: "Sim. É a nossa especialidade, e temos profissionais da saúde na equipe que conhecem as regras de divulgação dos conselhos." },
-  { pergunta: "Vocês fazem o site inteiro?", resposta: "Sim. Organizamos suas ideias, montamos a estrutura e entregamos o site pronto para computador e celular." },
+  { pergunta: "Vocês atendem só a área da saúde?", resposta: "Sim. Trabalhamos só com saúde e consultamos as regras de divulgação do conselho de cada profissão antes de escrever." },
+  { pergunta: "Vocês fazem o site inteiro?", resposta: "Sim. Escrevemos os textos a partir do que você conta, montamos a estrutura e entregamos o site pronto para computador e celular. Você revisa e aprova." },
   { pergunta: "O que é um link na bio?", resposta: "É uma página curta para o seu perfil do Instagram, com contatos e botões em um lugar só." },
   { pergunta: "Preciso chegar com tudo definido?", resposta: "Não. Pode mandar do jeito que está, a gente organiza com você." },
   { pergunta: "Dá para ter botão de agendamento?", resposta: "Sim. Ele pode levar ao seu WhatsApp ou à agenda online que você já usa." },

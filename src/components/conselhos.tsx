@@ -91,8 +91,8 @@ export default function Conselhos() {
   return (
     <section id="conselhos" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 md:pb-32">
       <div className="grid gap-5 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-14">
-        <h2 className="text-[36px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">A gente conhece as regras do seu conselho.</h2>
-        <p className="text-ardosia">Cada profissão da saúde tem um conselho que define o que pode ser divulgado. Temos profissionais da área na equipe, e seu site já nasce dentro dessas regras.</p>
+        <h2 className="text-[36px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">A gente consulta as regras do seu conselho.</h2>
+        <p className="text-ardosia">Cada profissão da saúde tem um conselho que define o que pode ser divulgado. Consultamos a norma da sua profissão antes de escrever, e você confere e aprova tudo antes de publicar.</p>
       </div>
 
       <div className="mt-10 grid md:mt-16 md:grid-cols-[1fr_1.25fr]">

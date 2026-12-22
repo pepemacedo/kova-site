@@ -48,6 +48,10 @@ npx wrangler deploy
 
 `/insta` e `/whats` mostram a mesma página inicial. No Cloudflare Web Analytics, cada um aparece separado em "Paths". Para criar outro, edite `vite.config.ts` e `src/contato.ts`.
 
+## Texto no HTML
+
+`npm run build` termina com `scripts/prerender.mjs`, que grava o conteúdo da página dentro de `index.html`, `insta.html` e `whats.html`. Assim, buscadores e leitores que não rodam JavaScript encontram o texto. Um componente que use `window` ou `document` precisa fazer isso dentro de `useEffect`.
+
 ## Privacidade e segurança
 
 - `privacidade.html`: política de privacidade e cookies. Se o site passar a coletar algo novo, atualize o texto e a data.
