@@ -44,6 +44,10 @@ npm run build
 npx wrangler deploy
 ```
 
+## Endereços por canal
+
+`/insta` e `/whats` mostram a mesma página inicial. No Cloudflare Web Analytics, cada um aparece separado em "Paths". Para criar outro, edite `vite.config.ts` e `src/contato.ts`.
+
 ## Privacidade e segurança
 
 - `privacidade.html`: política de privacidade e cookies. Se o site passar a coletar algo novo, atualize o texto e a data.
