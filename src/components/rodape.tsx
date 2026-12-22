@@ -7,6 +7,9 @@ const CANAIS = [
 ];
 const INSTAGRAM = "https://www.instagram.com/tech.kova";
 const ANO = new Date().getFullYear();
+const mostraAno = (el: HTMLSpanElement | null) => {
+  if (el) el.textContent = `© ${ANO}`;
+};
 
 export default function Rodape() {
   return (
@@ -59,7 +62,8 @@ export default function Rodape() {
           <span className="link-traco">@tech.kova</span>
         </a>
         <a href="/privacidade" className="link-traco">Privacidade e cookies</a>
-        <span>© {ANO}</span>
+        {/* O HTML guarda o ano do último build; aqui ele é atualizado sem acusar diferença na virada do ano. */}
+        <span ref={mostraAno} suppressHydrationWarning>© {ANO}</span>
       </div>
     </footer>
   );

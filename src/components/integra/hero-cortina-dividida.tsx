@@ -203,6 +203,7 @@ export default function HeroCortinaDividida() {
     const ro = new ResizeObserver(() => { measure(); paint(); });
     ro.observe(stage);
     measure(); paint();
+    mock.style.opacity = "1";
 
     // demonstração inicial: mostra as ideias, a linha passa sozinha e para com o site à vista
     const repouso = W < 960 ? 0.05 : 0.36;
@@ -290,8 +291,8 @@ export default function HeroCortinaDividida() {
             <p className="absolute top-5 right-5 rounded-full bg-osso px-3.5 py-1 text-[15px] font-medium text-musgo shadow-suave">Depois: seu site</p>
           </div>
 
-          {/* Peças: se encaixam quando a linha passa */}
-          <div ref={mockRef} aria-hidden className={`maquete pointer-events-none ${MAQUETE} [container-type:inline-size]`}>
+          {/* Peças: se encaixam quando a linha passa. Ficam invisíveis no HTML até o efeito acima colocar cada uma no lugar. */}
+          <div ref={mockRef} aria-hidden className={`maquete pointer-events-none ${MAQUETE} [container-type:inline-size] transition-opacity duration-300`} style={{ opacity: 0 }}>
             {PIECES.map((p, i) => (
               <div
                 key={i}
