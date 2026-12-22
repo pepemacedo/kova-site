@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import ComoFunciona from "@/components/como-funciona";
 import Conselhos from "@/components/conselhos";
 import Faq from "@/components/faq";
@@ -8,6 +9,11 @@ import Rodape from "@/components/rodape";
 import WhatsAppFlutuante from "@/components/whatsapp";
 
 export default function App() {
+  // Quem volta de uma demonstração (/#portfolio) cai direto na seção certa.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.fonts.ready.then(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant" }));
+  }, []);
   return (
     <>
       <Navbar />

@@ -8,7 +8,7 @@ type Projeto = {
   frase: string;
   tema: Tema;
   modelo: "foto" | "retrato" | "lista" | "bio";
-  /** Quando houver um site de verdade: foto da página em /public (proporção 3:4) e endereço. */
+  /** Sites que abrem: foto da página em /public (440x560) e endereço. */
   imagem?: string;
   link?: string;
 };
@@ -18,17 +18,18 @@ const PEDRA: Tema = { fundo: "bg-pedra text-tinta", suave: "bg-tinta/12", acento
 const MUSGO: Tema = { fundo: "bg-musgo text-osso", suave: "bg-osso/25", acento: "bg-osso", noAcento: "text-tinta", imagem: "bg-musgo-claro" };
 const ARDOSIA: Tema = { fundo: "bg-ardosia text-osso", suave: "bg-osso/20", acento: "bg-musgo-claro", noAcento: "text-tinta", imagem: "bg-pedra" };
 
-/** Para trocar um exemplo por um site de verdade, preencha `imagem` (e `link`, se for público). */
+/** As demonstrações ficam em public/demonstracoes, com nomes fictícios. Site de cliente só entra com autorização. */
 const PROJETOS: Projeto[] = [
-  { nome: "Fisioterapia", frase: "Movimento acompanhado de perto.", tema: CLARO, modelo: "foto" },
-  { nome: "Psicologia", frase: "Um espaço para falar no seu tempo.", tema: MUSGO, modelo: "retrato" },
+  { nome: "Fisioterapia e pilates", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/fisioterapia/capa.webp", link: "/demonstracoes/fisioterapia/" },
+  { nome: "Psicologia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/psicologia/capa.webp", link: "/demonstracoes/psicologia/" },
+  { nome: "Enfermagem em casa", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/enfermagem/capa.webp", link: "/demonstracoes/enfermagem/" },
   { nome: "Odontologia", frase: "Cada etapa do cuidado, bem explicada.", tema: PEDRA, modelo: "lista" },
   { nome: "Link na bio", frase: "Seus contatos em um lugar só.", tema: ARDOSIA, modelo: "bio" },
   { nome: "Medicina", frase: "Consulta com hora marcada e tempo de conversa.", tema: CLARO, modelo: "retrato" },
   { nome: "Nutrição", frase: "Alimentação que cabe na sua rotina.", tema: MUSGO, modelo: "foto" },
-  { nome: "Enfermagem", frase: "Cuidado em casa, com horário combinado.", tema: PEDRA, modelo: "bio" },
   { nome: "Fonoaudiologia", frase: "Voz, fala e escuta, com calma.", tema: ARDOSIA, modelo: "lista" },
 ];
+const ABERTOS = PROJETOS.filter((p) => p.link);
 const TOTAL = PROJETOS.length;
 const PASSO = 360 / TOTAL;
 
@@ -174,7 +175,7 @@ export default function Portfolio() {
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-tinta pt-12 pb-9 text-osso shadow-funda md:pt-16 md:pb-11">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-14">
           <h2 className="text-[34px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">Exemplos de site para cada área da saúde.</h2>
-          <p className="text-osso/75">Consultório, clínica ou atendimento online. Cada um com estrutura clara e contato a um toque.</p>
+          <p className="text-osso/75">Abra uma demonstração e navegue como se fosse um paciente. Os nomes e dados são fictícios.</p>
         </div>
 
         <div
@@ -194,7 +195,11 @@ export default function Portfolio() {
             const andou = s.arrasto?.andou;
             soltar();
             const i = Number((e.target as HTMLElement).closest<HTMLElement>("[data-card]")?.dataset.card ?? -1);
-            if (!andou && i >= 0) trazer(i);
+            if (!andou && i >= 0) {
+              // o card da frente abre a demonstração; os outros vêm para a frente
+              if (i === frente && PROJETOS[i].link) window.location.href = PROJETOS[i].link;
+              else trazer(i);
+            }
           }}
           onPointerCancel={soltar}
           className="relative mt-4 flex h-[420px] cursor-grab touch-pan-y items-center justify-center overflow-hidden select-none [perspective:1300px] active:cursor-grabbing md:mt-6 md:h-[530px]"
@@ -204,8 +209,8 @@ export default function Portfolio() {
               <div data-frente={i === frente ? "" : undefined} className="cartao-vidro flex size-full flex-col rounded-[26px] p-2.5 md:p-3">
                 <div className="min-h-0 flex-1 overflow-hidden rounded-[17px]"><Miniatura p={proj} /></div>
                 <div className="flex items-baseline justify-between px-2 pt-2.5 pb-1 md:pt-3">
-                  <span className="text-[17px] font-semibold tracking-[-.01em] md:text-[20px]">{proj.nome}</span>
-                  <span className="text-[13px] text-osso/80 md:text-[14px]">{proj.imagem ? "Site" : "Exemplo"}</span>
+                  <span className="text-[16px] font-semibold tracking-[-.015em] whitespace-nowrap md:text-[19px]">{proj.nome}</span>
+                  <span className="text-[13px] text-osso/80 md:text-[14px]">{proj.link ? "Abrir" : "Exemplo"}</span>
                 </div>
               </div>
               {i === frente && <BordaViva cor="#9DB8A6" raio={26} tremor={6} parada={!rodando} />}
@@ -217,7 +222,6 @@ export default function Portfolio() {
         <div className="mx-auto flex max-w-[420px] items-center justify-between gap-4 px-5">
           <button type="button" onClick={() => girar(-1)} aria-label="Modelo anterior" className={redondo}><Seta lado="esq" /></button>
           <div className="flex items-center gap-6 text-[16px]">
-            {p.link && <a href={p.link} target="_blank" rel="noopener" className="link-traco">Ver o site</a>}
             <button
               type="button"
               onClick={() => { st.current.rodando = !rodando; setRodando(!rodando); }}
@@ -227,6 +231,19 @@ export default function Portfolio() {
             </button>
           </div>
           <button type="button" onClick={() => girar(1)} aria-label="Próximo modelo" className={redondo}><Seta lado="dir" /></button>
+        </div>
+        <div className="mx-auto mt-9 max-w-6xl px-5 md:mt-11">
+          <h3 className="text-[20px] font-semibold tracking-[-.015em]">Demonstrações para abrir</h3>
+          <ul className="mt-4 grid border-t border-osso/20 md:grid-cols-3 md:gap-10 md:border-0">
+            {ABERTOS.map((d) => (
+              <li key={d.nome} className="border-b border-osso/20 md:border-t md:border-b-0">
+                <a href={d.link} className="group flex min-h-14 items-center justify-between gap-4 transition-colors duration-300 hover:text-musgo-claro">
+                  {d.nome}
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 fill-none stroke-musgo-claro stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1"><path d="m8 3 9 9-9 9" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {!rodando && <p role="status" className="sr-only">{p.nome}</p>}
       </div>

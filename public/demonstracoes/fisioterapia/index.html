@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo Manso, fisioterapia e pilates (demonstração)</title>
+<meta name="description" content="Fisioterapia e pilates com atendimento individual. Site de demonstração criado pela Kova.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F1EE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../faixa.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-row">
+  <a class="marca" href="#topo" aria-label="Passo Manso, início"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#1E2A4A"/><path d="M12 42c8 0 8-20 18-20s8 20 22 14" fill="none" stroke="#EFB39B" stroke-width="6" stroke-linecap="round"/></svg><span>Passo Manso</span></a>
+  <nav class="main-nav" aria-label="Principal"><a href="#atendimentos">Atendimentos</a><a href="#primeira">Primeira visita</a><a href="#onde">Onde fica</a></nav>
+  <button type="button" class="btn btn-gold btn-sm" data-zap="Olá! Vi o site e quero agendar uma avaliação."><span>Agendar</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+</div></header>
+
+<main id="topo">
+  <section class="hero wrap"><div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="display reveal-words"><span class="w">Movimento</span> <span class="w">sem</span> <span class="w hl">pressa,<svg class="swash" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26 C 60 14, 140 30, 200 18 S 280 16, 296 12 L 294 30 C 230 34, 150 38, 90 34 S 20 36, 6 36 Z"/></svg></span> <span class="w">no</span> <span class="w">seu</span> <span class="w">passo.</span></h1>
+      <p class="lead reveal">Fisioterapia e pilates com hora marcada e atenção individual, no Centro.</p>
+      <button type="button" class="btn btn-dark reveal" data-zap="Olá! Vi o site e quero agendar uma avaliação."><span>Agendar avaliação</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+    </div>
+    <figure class="hero-fig"><canvas id="heroCanvas" aria-label="Desenho em traços de duas pessoas sentadas, conversando" role="img"></canvas></figure>
+  </div></section>
+
+  <section class="services wrap" id="atendimentos">
+    <h2 class="display section-title reveal">O que traz você até aqui?</h2>
+    <div class="svc-grid reveal">
+      <div class="svc-tabs" role="tablist" aria-label="Atendimentos">
+        <button type="button" class="svc-tab is-active" role="tab" id="tab-fisio" aria-selected="true" aria-controls="svc-panel" data-svc="fisio"><span>Fisioterapia</span></button>
+        <button type="button" class="svc-tab" role="tab" id="tab-pilates" aria-selected="false" aria-controls="svc-panel" data-svc="pilates" tabindex="-1"><span>Pilates</span></button>
+      </div>
+      <div class="svc-art"><canvas id="svcCanvas" role="img" aria-label="Desenho em traços de uma pessoa sentada"></canvas></div>
+      <div class="svc-card" id="svc-panel" role="tabpanel" aria-labelledby="tab-fisio" aria-live="polite">
+        <div class="svc-swap"><h3 class="display svc-title" data-field="title">Fisioterapia</h3><p class="svc-text" data-field="text"></p><ul class="svc-lista" data-field="lista"></ul></div>
+        <button type="button" class="btn btn-gold" data-zap="Olá! Vi o site e quero agendar uma avaliação." id="svc-cta"><span data-field="cta">Falar sobre fisioterapia</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="primeira" id="primeira"><div class="wrap">
+    <h2 class="display section-title reveal">Como é a primeira visita.</h2>
+    <ol class="passos">
+      <li class="reveal"><h3>Conversa</h3><p>Você conta o que sente, sua rotina e o que gostaria de voltar a fazer.</p></li>
+      <li class="reveal"><h3>Avaliação</h3><p>A fisioterapeuta observa seus movimentos e explica o que encontrou.</p></li>
+      <li class="reveal"><h3>Plano</h3><p>Vocês combinam os próximos passos. Você decide se quer continuar.</p></li>
+    </ol>
+    <p class="traga reveal"><b>Para trazer:</b> roupa confortável, meia antiderrapante e exames recentes, se tiver.</p>
+  </div></section>
+
+  <section class="duvidas wrap">
+    <h2 class="display section-title reveal">Antes de vir.</h2>
+    <div class="faq">
+      <details><summary>Preciso de pedido médico?</summary><p>Para a avaliação, não. Se você já tem um encaminhamento, traga com você.</p></details>
+      <details><summary>Nunca fiz pilates. Posso começar?</summary><p>Pode. Antes da primeira aula, a avaliação mostra por onde começar.</p></details>
+      <details><summary>Quantas pessoas ficam na sala?</summary><p>A fisioterapia é individual. No pilates, são até três pessoas por horário.</p></details>
+      <details><summary>Vocês dizem em quanto tempo vou melhorar?</summary><p>Não dá para prometer um prazo. O plano é revisto com você ao longo do caminho.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="onde"><div class="wrap">
+  <div class="foot-top"><p class="display foot-frase">Venha no seu passo.</p><button type="button" class="btn btn-gold" data-zap="Olá! Vi o site e quero agendar uma avaliação."><span>Agendar avaliação</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button></div>
+  <dl class="foot-grid">
+    <div><dt>Onde fica</dt><dd>Rua do Exemplo, 100<br>Centro</dd><dd><button type="button" class="foot-link" data-avisar="Esta é uma demonstração. No site pronto, este botão abre a rota no mapa.">Como chegar</button></dd></div>
+    <div><dt>Horários</dt><dd>Segunda a sexta, das&nbsp;7h às&nbsp;20h<br>Sábado, das 8h às 12h</dd></div>
+    <div><dt>WhatsApp</dt><dd>(00) 00000-0000</dd></div>
+    <div><dt>Responsável técnica</dt><dd>Nome Sobrenome<br>Crefito 000000-F</dd></div>
+  </dl>
+  <div class="foot-bottom"><span>© <span data-ano></span> Passo Manso</span><a href="#topo">Voltar ao início</a></div>
+</div></footer>
+<aside class="kova-faixa" aria-label="Sobre esta demonstração">
+  <p><span class="kova-longo">Demonstração criada pela Kova, com nome e dados fictícios</span><span class="kova-curto">Demonstração, dados fictícios</span></p>
+  <a href="/#portfolio">Voltar à Kova</a>
+</aside>
+<script src="../faixa.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

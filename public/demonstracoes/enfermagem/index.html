@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celina Prado, enfermagem em casa (demonstração)</title>
+<meta name="description" content="Enfermagem em casa, com a família informada. Site de demonstração criado pela Kova.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F5F3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../faixa.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#cuidados">Pular para os cuidados</a>
+<header class="topo"><div class="navbar" data-navbar data-estado="topo">
+  <a class="marca" href="#inicio" aria-label="Celina Prado, voltar ao início"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#1F4E55"/><path d="M46.500 20.500a18.500 18.500 0 1 0 0 23" fill="none" stroke="#B4D2D0" stroke-width="5.500"/><path d="M27 44V24.500h7.500a6 6 0 0 1 0 12H27" fill="none" stroke="#F4F5F3" stroke-width="5.500"/></svg><span>Celina Prado</span></a>
+  <nav aria-label="Principal"><a class="traco" href="#cuidados">Cuidados</a><a class="traco" href="#quem">Quem cuida</a><a class="traco" href="#duvidas">Dúvidas</a><a class="botao botao-p" href="#contato">Contato</a></nav>
+</div></header>
+
+<main id="inicio">
+<section class="abre" aria-labelledby="titulo">
+  <div class="larg abre-texto">
+    <h1 id="titulo">Enfermagem em casa, com a família sempre informada.</h1>
+    <div><p>Curativos, medicação e cuidados depois da alta, com visitas combinadas com você.</p>
+    <button class="botao" type="button" data-zap="Olá, Celina! Vi o site e quero conversar.">Falar no WhatsApp</button></div>
+  </div>
+  <div class="palco dia" data-dia>
+    <div class="luz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="hora" aria-hidden="true"><span data-hora>8h</span></p>
+    <div class="legenda" aria-live="polite"><h2 data-titulo></h2><p data-texto></p></div>
+    <div class="pilha" data-pilha aria-hidden="true"></div>
+    <div class="regua">
+      <label class="so-leitor" for="horas">Percorrer um dia de cuidado</label>
+      <input id="horas" type="range" min="0" max="4" step="0.010" value="0" data-regua>
+      <div class="marcas" data-marcas></div>
+    </div>
+  </div>
+  <p class="nota">Arraste pelas horas. Os dados são um exemplo fictício.</p>
+</section>
+
+<section class="cuidados palco" id="cuidados" aria-labelledby="t-cuidados">
+  <h2 id="t-cuidados">O que pode ser feito em casa.</h2>
+  <ul data-cuidados></ul>
+</section>
+
+<section class="quem larg" id="quem" aria-labelledby="t-quem">
+  <div class="retrato"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M46.500 20.500a18.500 18.500 0 1 0 0 23" fill="none" stroke="currentColor" stroke-width="5.500"/><path d="M27 44V24.500h7.500a6 6 0 0 1 0 12H27" fill="none" stroke="currentColor" stroke-width="5.500"/></svg><span class="sua-foto">Aqui entra a sua foto</span></div>
+  <div>
+    <h2 id="t-quem">Você sabe quem vai entrar na sua casa.</h2>
+    <p class="intro">Celina Prado é enfermeira, Coren-SP 000000. Ela mesma faz as visitas, do primeiro dia ao último.</p>
+    <ol>
+      <li><h3>Vocês conversam</h3><p>Você conta quem precisa de cuidado e o que o médico pediu.</p></li>
+      <li><h3>Ela conhece a casa</h3><p>Vê a receita, o quarto e a rotina antes de propor qualquer coisa.</p></li>
+      <li><h3>O combinado fica escrito</h3><p>Cuidados, dias e valor. As visitas só começam depois do seu sim.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="duvidas larg" id="duvidas" aria-labelledby="t-duv">
+  <h2 id="t-duv">O que ela faz<br>e o que não faz.</h2>
+  <div class="colunas">
+    <div><h3>Faz</h3>
+      <details open><summary>Atende logo depois da alta?</summary><p>Sim. Deixe à mão o resumo da alta e as receitas para a primeira visita.</p></details>
+      <details><summary>Ensina a família a cuidar?</summary><p>Sim. Ela mostra como agir entre uma visita e outra e o que observar.</p></details>
+      <details><summary>Atende no meu bairro?</summary><p>Mande o endereço e ela confirma na mesma conversa, com os horários livres.</p></details>
+      <details><summary>Informa o valor antes?</summary><p>Sim. Ele depende dos cuidados e da frequência, e vem por escrito.</p></details>
+    </div>
+    <div><h3>Não faz</h3>
+      <details open><summary>Atende emergências?</summary><p>Não. Falta de ar, dor no peito, desmaio ou sangramento forte: ligue para o SAMU, <a class="traco" href="tel:192">192</a>.</p></details>
+      <details><summary>Receita ou troca remédios?</summary><p>Não. A medicação segue a receita do médico.</p></details>
+      <details><summary>Dá diagnóstico médico?</summary><p>Não. Se algo mudar, ela orienta a família a procurar o médico.</p></details>
+      <details><summary>Limpa a casa ou cozinha?</summary><p>Não. O trabalho dela é a enfermagem.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" id="contato">
+  <svg class="arco" viewBox="0 0 100 100" aria-hidden="true"><path d="M82 18a45 45 0 1 0 0 64" fill="none" stroke="#1A434A" stroke-width="17"/></svg>
+  <p class="tchau">Um abraço,<br>Celina.</p>
+  <a class="subir" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  <div class="rod-meio">
+    <p>Não sabe por onde começar? Conte o que está acontecendo aí na sua casa.</p>
+    <div><button class="numero" type="button" data-zap="Olá, Celina! Vi o site e quero conversar.">(00) 00000-0000</button>
+      <div class="rod-links"><button class="traco" type="button" data-zap="Olá, Celina! Vi o site e quero conversar.">Fale com a Celina Prado</button></div></div>
+  </div>
+  <div class="rod-fim"><a class="marca" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#17262A"/><path d="M46.500 20.500a18.500 18.500 0 1 0 0 23" fill="none" stroke="#B4D2D0" stroke-width="5.500"/><path d="M27 44V24.500h7.500a6 6 0 0 1 0 12H27" fill="none" stroke="#F4F5F3" stroke-width="5.500"/></svg>Celina Prado</a><span>Coren-SP 000000</span><span>© <span data-ano></span></span></div>
+</footer>
+<aside class="kova-faixa" aria-label="Sobre esta demonstração">
+  <p><span class="kova-longo">Demonstração criada pela Kova, com nome e dados fictícios</span><span class="kova-curto">Demonstração, dados fictícios</span></p>
+  <a href="/#portfolio">Voltar à Kova</a>
+</aside>
+<script src="../faixa.js" defer></script>
+<script src="main.js" defer></script>
+</body></html>
+

@@ -1,0 +1,12 @@
+/* Faixa que identifica a demonstração, igual nos três sites */
+@font-face { font-family: "DM Sans"; src: url(fontes/dm-sans.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+.kova-faixa { position: fixed; inset: auto 0 0; z-index: 95; display: flex; align-items: center; justify-content: center; gap: 6px 26px; min-height: 48px; padding: 6px 20px calc(6px + env(safe-area-inset-bottom)); background: #14181D; color: #F6F4EF; font: 500 15px/1.3 "DM Sans", system-ui, sans-serif; letter-spacing: 0; }
+.kova-faixa p { margin: 0; color: inherit; font: inherit; }
+.kova-faixa a { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; color: #9DB8A6; text-decoration: underline; text-underline-offset: 4px; }
+.kova-faixa a:hover { color: #F6F4EF; } .kova-faixa a:focus-visible { outline: 2px solid #9DB8A6; outline-offset: 2px; }
+.kova-curto { display: none; }
+body { padding-bottom: 48px; }
+.kova-aviso { position: fixed; z-index: 96; left: 50%; bottom: 66px; width: min(540px, calc(100% - 32px)); transform: translate(-50%, 24px); opacity: 0; visibility: hidden; background: #14181D; color: #F6F4EF; padding: 16px 22px; border-radius: 16px; font: 400 16px/1.45 "DM Sans", system-ui, sans-serif; box-shadow: 0 24px 50px -18px rgba(0,0,0,.6); transition: transform .35s, opacity .35s, visibility .35s; }
+.kova-aviso.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+@media (max-width: 699px) { .kova-faixa { justify-content: space-between; font-size: 13px; padding-inline: 16px; gap: 14px; } .kova-longo { display: none; } .kova-curto { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .kova-aviso { transition: none; } }
