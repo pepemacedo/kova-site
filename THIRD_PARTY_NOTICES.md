@@ -16,3 +16,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Fontes Fira Sans e Caveat
 
 Distribuídas pelos pacotes `@fontsource/fira-sans` e `@fontsource/caveat`, sob a SIL Open Font License 1.1. O texto completo está no arquivo `LICENSE` de cada pacote.
+
+## Fontes das demonstrações
+
+Baloo 2, Atkinson Hyperlegible, Alegreya Sans e Averia Serif Libre, sob a SIL Open Font License 1.1. Os textos estão em `public/demonstracoes/*/fontes`.

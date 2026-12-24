@@ -22,12 +22,12 @@ const ARDOSIA: Tema = { fundo: "bg-ardosia text-osso", suave: "bg-osso/20", acen
 const PROJETOS: Projeto[] = [
   { nome: "Fisioterapia e pilates", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/fisioterapia/capa.webp", link: "/demonstracoes/fisioterapia/" },
   { nome: "Psicologia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/psicologia/capa.webp", link: "/demonstracoes/psicologia/" },
+  { nome: "Odontopediatria", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/odontopediatria/capa.webp", link: "/demonstracoes/odontopediatria/" },
   { nome: "Enfermagem em casa", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/enfermagem/capa.webp", link: "/demonstracoes/enfermagem/" },
-  { nome: "Odontologia", frase: "Cada etapa do cuidado, bem explicada.", tema: PEDRA, modelo: "lista" },
   { nome: "Link na bio", frase: "Seus contatos em um lugar só.", tema: ARDOSIA, modelo: "bio" },
   { nome: "Medicina", frase: "Consulta com hora marcada e tempo de conversa.", tema: CLARO, modelo: "retrato" },
   { nome: "Nutrição", frase: "Alimentação que cabe na sua rotina.", tema: MUSGO, modelo: "foto" },
-  { nome: "Fonoaudiologia", frase: "Voz, fala e escuta, com calma.", tema: ARDOSIA, modelo: "lista" },
+  { nome: "Fonoaudiologia", frase: "Voz, fala e escuta, com calma.", tema: PEDRA, modelo: "lista" },
 ];
 const ABERTOS = PROJETOS.filter((p) => p.link);
 const TOTAL = PROJETOS.length;
@@ -234,7 +234,7 @@ export default function Portfolio() {
         </div>
         <div className="mx-auto mt-9 max-w-6xl px-5 md:mt-11">
           <h3 className="text-[20px] font-semibold tracking-[-.015em]">Demonstrações para abrir</h3>
-          <ul className="mt-4 grid border-t border-osso/20 md:grid-cols-3 md:gap-10 md:border-0">
+          <ul className="mt-4 grid border-t border-osso/20 md:grid-cols-2 md:gap-x-10 md:border-0 lg:grid-cols-4">
             {ABERTOS.map((d) => (
               <li key={d.nome} className="border-b border-osso/20 md:border-t md:border-b-0">
                 <a href={d.link} className="group flex min-h-14 items-center justify-between gap-4 transition-colors duration-300 hover:text-musgo-claro">

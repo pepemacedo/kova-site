@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dona Molar, dentista de criança (demonstração)</title>
+<meta name="description" content="Odontopediatria, do primeiro dente à adolescência. Site de demonstração criado pela Kova.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C3B2F7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../faixa.css">
+<link rel="stylesheet" href="styles.css">
+<script src="../faixa.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Dona Molar, voltar ao início">
+    <img class="marca-inteira" src="img/dona-molar-horizontal-positivo.svg" alt="" width="988" height="246">
+    <img class="marca-simbolo" src="favicon.svg" alt="" width="48" height="48">
+  </a>
+  <nav aria-label="Principal">
+    <a href="#servicos">O que fazemos</a>
+    <a href="#criancas">Primeira visita</a>
+    <a href="#consulta">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#endereco">Endereço</a>
+  </nav>
+  <button class="botao botao-topo" type="button" data-zap="Olá! Quero agendar um horário para uma criança.">Agendar horário</button>
+</header>
+
+<main id="conteudo">
+  <section class="sala abertura" id="inicio">
+    <div class="abertura-texto">
+      <h1>Dentista de criança, em Jundiaí.</h1>
+      <p>Do primeiro dente à adolescência. A gente explica tudo na língua dela, conversa com você e só começa com o seu sim.</p>
+      <div class="acoes">
+        <button class="botao" type="button" data-zap="Olá! Quero agendar um horário para uma criança.">Agendar horário</button>
+        <a class="link" href="#endereco">Ver horários e endereço</a>
+      </div>
+    </div>
+    <img class="arte" src="img/01-boas-vindas-1100.webp" srcset="img/01-boas-vindas-600.webp 600w, img/01-boas-vindas-1100.webp 1100w" sizes="(max-width: 860px) 92vw, 560px" width="1260" height="1800" fetchpriority="high" alt="Ilustração 3D de uma jovem dentista de jaleco branco acenando ao lado de uma escova de dentes gigante.">
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="miolo servicos-cabeca">
+      <h2>Cada ferramenta tem um serviço.</h2>
+      <p>Escolha uma com a criança e veja para que serve.</p>
+    </div>
+    <div class="estojo">
+      <article class="gaveta aberta" style="--cor: var(--azul)">
+        <h3><button type="button" aria-expanded="true" aria-disabled="true" aria-controls="g1"><img src="img/espelho.webp" alt="" width="400" height="400"><span>Avaliação</span></button></h3>
+        <div class="gaveta-texto" id="g1"><p>A criança conta os dentes no espelho, e a gente vê como eles estão nascendo. No fim, você sabe o que precisa de cuidado e o que pode esperar.</p></div>
+      </article>
+      <article class="gaveta" style="--cor: var(--menta)">
+        <h3><button type="button" aria-expanded="false" aria-controls="g2"><img src="img/escova.webp" alt="" width="400" height="400" loading="lazy"><span>Limpeza</span></button></h3>
+        <div class="gaveta-texto" id="g2"><p>Tira a placa que a escova de casa não alcançou. A gente pinta os dentes para a criança ver onde faltou escovar.</p></div>
+      </article>
+      <article class="gaveta" style="--cor: var(--amarelo)">
+        <h3><button type="button" aria-expanded="false" aria-controls="g5"><img src="img/creme.webp" alt="" width="400" height="400" loading="lazy"><span>Flúor</span></button></h3>
+        <div class="gaveta-texto" id="g5"><p>Ajuda a proteger o esmalte contra a cárie. A gente indica quando a criança precisa e mostra quanta pasta usar em casa.</p></div>
+      </article>
+      <article class="gaveta" style="--cor: var(--pessego)">
+        <h3><button type="button" aria-expanded="false" aria-controls="g3"><img src="img/fio.webp" alt="" width="400" height="400" loading="lazy"><span>Em casa</span></button></h3>
+        <div class="gaveta-texto" id="g3"><p>Escovar um dente que não para quieto tem jeito. A gente ensina a posição, o fio dental e o que fazer com mamadeira, chupeta e doce.</p></div>
+      </article>
+      <article class="gaveta" style="--cor: var(--lilas)">
+        <h3><button type="button" aria-expanded="false" aria-controls="g4"><img src="img/dente.webp" alt="" width="400" height="400" loading="lazy"><span>Dente de leite</span></button></h3>
+        <div class="gaveta-texto" id="g4"><p>Cárie, batida ou dente que não quer cair. A gente avalia, explica as opções e cuida do espaço para o dente que vem depois.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sala escovacao" id="escovacao">
+    <div class="escovacao-texto">
+      <h2>Ajude a Dona Molar a limpar este dente.</h2>
+      <p>Chame a criança para jogar: é só passar a escova nas manchas. Em casa, a escovação leva uns dois minutos.</p>
+      <button class="botao" type="button" id="escovar">Escovar por mim</button>
+      <p class="escovacao-aviso" id="aviso-escova" role="status"></p>
+    </div>
+    <div class="palco-dente" id="palco-dente">
+      <img class="arte" src="img/02-cuidando-do-dente-1100.webp" srcset="img/02-cuidando-do-dente-600.webp 600w, img/02-cuidando-do-dente-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 720px" width="1700" height="1600" loading="lazy" alt="Ilustração 3D da dentista escovando um molar gigante com espuma.">
+      <canvas id="manchas" width="850" height="800" aria-hidden="true"></canvas>
+      <div class="area-dente" id="area-dente" aria-hidden="true"></div>
+      <img class="cursor-escova" id="cursor-escova" src="img/escova.webp" alt="" width="400" height="400">
+    </div>
+  </section>
+
+  <section class="sala criancas" id="criancas">
+    <img class="arte" src="img/03-toca-aqui-1100.webp" srcset="img/03-toca-aqui-600.webp 600w, img/03-toca-aqui-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 720px" width="1750" height="1600" loading="lazy" alt="Ilustração 3D da dentista batendo a mão com uma criança sentada na cadeira do consultório.">
+    <div class="criancas-texto">
+      <h2>Primeiro ela conhece. Depois senta na cadeira.</h2>
+      <p>Na primeira visita, a criança mexe no espelho, sobe e desce a cadeira e pergunta o que quiser. O exame vem no tempo dela, com você ao lado.</p>
+      <p>Se ela já tem medo ou precisa de um cuidado diferente, conte ao agendar. A gente prepara a visita pensando nisso.</p>
+    </div>
+  </section>
+
+  <section class="sala consulta" id="consulta">
+    <div class="consulta-texto">
+      <h2>Você entende tudo antes de começar.</h2>
+      <ol>
+        <li><strong>Você conta</strong> como é a rotina, o que ela come e o que preocupa.</li>
+        <li><strong>A gente examina</strong> com calma e mostra o que encontrou.</li>
+        <li><strong>O plano sai por escrito</strong>, com as opções e o valor de cada uma.</li>
+        <li><strong>Você autoriza</strong>, na hora ou depois de pensar em casa.</li>
+      </ol>
+      <p class="assina">Dra. Nina Molar<br><span>Cirurgiã-dentista, CRO-SP 000000<br>Odontopediatra, registro 00000</span></p>
+    </div>
+    <img class="arte" src="img/04-retrato-dentista-1100.webp" srcset="img/04-retrato-dentista-600.webp 600w, img/04-retrato-dentista-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 520px" width="1160" height="1790" loading="lazy" alt="Ilustração 3D da dentista sorrindo com um espelho clínico na mão.">
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <div class="miolo duvidas-grade">
+      <h2>Perguntas de quem cuida.</h2>
+      <div class="perguntas">
+        <details><summary>Quando devo levar pela primeira vez?</summary><p>Quando nascer o primeiro dente. Se ele demorar, antes de completar 1 ano.</p></details>
+        <details><summary>Dente de leite precisa de tratamento?</summary><p>Precisa de cuidado, sim. Mesmo que vá cair, um dente com cárie pode doer e atrapalhar a criança a comer e dormir.</p></details>
+        <details><summary>Quanta pasta com flúor eu coloco na escova?</summary><p>Um grão de arroz para quem ainda não sabe cuspir. Um grão de ervilha para quem já sabe. Na consulta, a gente mostra a medida.</p></details>
+        <details><summary>Posso ficar junto o tempo todo?</summary><p>Pode. Você fica ao lado da cadeira, e bebê pequeno pode ser examinado no seu colo.</p></details>
+        <details><summary>E se ela chorar ou não quiser abrir a boca?</summary><p>A gente para, conversa e tenta de outro jeito. Se não for urgente, o exame fica para outro dia.</p></details>
+        <details><summary>Vocês passam o preço pelo WhatsApp?</summary><p>Não. O valor depende do que o exame mostrar. Ele vem por escrito, junto com o plano, antes de qualquer tratamento.</p></details>
+        <details><summary>Atendem convênio?</summary><p>Mande o nome do plano ao agendar. A gente confirma na mesma conversa.</p></details>
+        <details><summary>O que vocês não fazem?</summary><p>Não atendemos adultos, não damos diagnóstico por foto e não começamos nenhum tratamento sem avaliação e sem a sua autorização.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sala endereco" id="endereco">
+    <div class="endereco-texto">
+      <h2>Em Jundiaí, de segunda a sábado.</h2>
+      <table>
+        <caption class="so-leitor">Horário de atendimento</caption>
+        <tbody>
+          <tr data-dias="1-5"><th scope="row">Segunda a sexta</th><td>8h às 19h</td></tr>
+          <tr data-dias="6-6"><th scope="row">Sábado</th><td>9h às 12h</td></tr>
+          <tr data-dias="0-0"><th scope="row">Domingo</th><td>Fechado</td></tr>
+        </tbody>
+      </table>
+      <p>Rua do Exemplo, 123<br>Jundiaí, SP</p>
+      <button class="botao" type="button" data-avisar="Esta é uma demonstração. No site pronto, o mapa abre com a rota até o consultório.">Ver no mapa</button>
+    </div>
+    <img class="arte" src="img/05-objetos-1100.webp" srcset="img/05-objetos-600.webp 600w, img/05-objetos-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 720px" width="1900" height="1260" loading="lazy" alt="Ilustração 3D de escova, fio dental, molar, espelho clínico e creme dental.">
+  </section>
+</main>
+
+<footer class="rodape" id="contato">
+  <svg class="coroa" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84C120 18 300 -6 470 14C580 27 650 62 720 62C790 62 860 27 970 14C1140 -6 1320 18 1440 84V120Z"/></svg>
+  <div class="miolo">
+    <p class="despedida">Não vale dormir sem escovar, hein?</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rotulo">WhatsApp</p>
+        <p class="numero">(00) 00000-0000</p>
+        <div class="acoes">
+          <button class="botao botao-claro" type="button" data-zap="Olá! Vi o site e quero conversar.">Falar no WhatsApp</button>
+          <button class="link" type="button" data-avisar="Esta é uma demonstração, o número é fictício. No site pronto, ele fica copiado.">Copiar número</button>
+        </div>
+      </div>
+      <div>
+        <p class="rotulo">Responsável técnica</p>
+        <p>Dra. Nina Molar<br>Cirurgiã-dentista, CRO-SP 000000<br>Odontopediatra, registro 00000</p>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <img src="img/dona-molar-horizontal-reverso.svg" alt="Dona Molar Odontologia" width="988" height="246" loading="lazy">
+      <p>© <span id="ano">2026</span> · Jundiaí, SP</p>
+      <a class="link" href="#inicio">Voltar ao topo</a>
+    </div>
+  </div>
+</footer>
+<aside class="kova-faixa" aria-label="Sobre esta demonstração">
+  <p><span class="kova-longo">Demonstração criada pela Kova, com nome e dados fictícios</span><span class="kova-curto">Demonstração, dados fictícios</span></p>
+  <a href="/#portfolio">Voltar à Kova</a>
+</aside>
+</body>
+</html>

@@ -1,86 +1,76 @@
 const $ = (s) => document.querySelector(s);
-const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Um dia de cuidado: exemplo fictício */
-const DIA = [
-  { h: '8h', t: 'A enfermeira chega.', d: 'Antes de tudo, confere como a pessoa passou a noite.', c: 'Chegada', l: [['Pressão', '12 por 8'], ['Temperatura', '36,5 °C'], ['Dor', 'Sem queixa']] },
-  { h: '9h', t: 'Faz o que foi combinado.', d: 'O curativo e a medicação seguem o plano e a receita.', c: 'Cuidados', l: [['Curativo', 'Trocado'], ['Medicação', 'Dose da manhã'], ['Banho', 'Com apoio']] },
-  { h: '10h', t: 'Deixa tudo anotado.', d: 'Em palavras simples, para a família inteira entender.', c: 'Recado', q: 'Dormiu bem e tomou o café inteiro. A pele em volta do curativo está sem vermelhidão.' },
-  { h: '15h', t: 'Você lê onde estiver.', d: 'O registro da visita ajuda também na próxima consulta.', c: 'Para a família', q: 'Hoje foi um dia tranquilo. Ofereçam água ao longo da tarde.' },
-  { h: '20h', t: 'A noite já está organizada.', d: 'Quem fica em casa sabe o que fazer e quando.', c: 'Próximos passos', l: [['Remédio da noite', '22h'], ['Curativo', 'Não mexer'], ['Próxima visita', 'Quinta, 8h']] },
-];
-/* luz em cada hora: parede, luz, posição (fração da largura), inclinação, força, borrão */
-const LUZ = [
-  ['#DAD5C6', '#FFF1D8', .02, -30, .95, 7], ['#E0DDD1', '#FFF6E6', .16, -20, 1, 5], ['#E5E4DB', '#FFFAF1', .28, -10, 1, 4],
-  ['#C9A98C', '#F6DDB8', .44, 24, .9, 7], ['#17262A', '#4F7078', .5, 34, .34, 14],
-];
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const mistura = (a, b, k) => a + (b - a) * k;
-const cor = (a, b, k) => `rgb(${rgb(a).map((v, i) => Math.round(mistura(v, rgb(b)[i], k)))})`;
+/* Cuidados: troca a cena, a cor da parede e o texto */
+const cuidados = $('[data-cuidados]'), opcoes = [...cuidados.querySelectorAll('.lista button')];
+opcoes.forEach((b, i) => b.addEventListener('click', () => { cuidados.dataset.atual = i; opcoes.forEach((o) => o.setAttribute('aria-pressed', o === b)); }));
 
-const palco = $('[data-dia]'), regua = $('[data-regua]'), pilha = $('[data-pilha]');
-const cartoes = DIA.map((x) => {
-  const el = document.createElement('div'); el.className = 'registro';
-  el.innerHTML = `<header>${x.c}<span>${x.h}</span></header>` + (x.q ? `<blockquote>${x.q}</blockquote>` : x.l.map(([a, b]) => `<p><span>${a}</span><b>${b}</b></p>`).join(''));
-  pilha.append(el); return el;
-});
-const marcas = DIA.map((x, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = x.h; b.setAttribute('aria-label', `Ver ${x.h}`); b.onclick = () => ir(i, true);
-  $('[data-marcas]').append(b); return b;
-});
-let pos = 0, alvo = 0, atual = -1, quadro = 0, tocou = false;
-function pintar() {
-  const i = Math.min(3, Math.floor(pos)), k = pos - i, a = LUZ[i], b = LUZ[i + 1], s = palco.style, W = palco.clientWidth;
-  s.setProperty('--parede', cor(a[0], b[0], k)); s.setProperty('--luz', cor(a[1], b[1], k));
-  s.setProperty('--luz-x', `${Math.round(mistura(a[2], b[2], k) * W)}px`); s.setProperty('--luz-s', `${mistura(a[3], b[3], k).toFixed(1)}deg`);
-  s.setProperty('--forca', mistura(a[4], b[4], k).toFixed(2)); s.setProperty('--borrao', `${mistura(a[5], b[5], k).toFixed(1)}px`);
-  s.setProperty('--letra', pos > 3.45 ? '#F4F5F3' : '#17262A');
-  const curto = W < 900;
-  cartoes.forEach((el, n) => {
-    const d = n - pos, atras = Math.min(3, Math.max(0, -d)), frente = Math.max(0, d);
-    el.style.transform = d > 0 ? `translateY(${(Math.min(1, frente) * 70).toFixed(1)}px) rotate(${(Math.min(1, frente) * 5).toFixed(2)}deg) scale(${1 + Math.min(1, frente) * .05})`
-      : `translate3d(${(-atras * (curto ? 0 : 16)).toFixed(1)}px,${(-atras * (curto ? 17 : 24)).toFixed(1)}px,${(-atras * 60).toFixed(1)}px) rotate(${(-atras * (curto ? 0 : 1.6)).toFixed(2)}deg)`;
-    el.style.opacity = d > 0 ? Math.max(0, 1 - frente * 1.7).toFixed(3) : Math.min(1, 3.4 - atras).toFixed(3); el.style.zIndex = n;
-  });
-  const m = Math.round(pos);
-  if (m !== atual) { atual = m; $('[data-hora]').textContent = DIA[m].h; $('[data-titulo]').textContent = DIA[m].t; $('[data-texto]').textContent = DIA[m].d; regua.setAttribute('aria-valuetext', `${DIA[m].h}: ${DIA[m].t}`); marcas.forEach((b, n) => n === m ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
-  regua.value = pos;
+/* Consulta: cada resposta entra na mensagem */
+const recado = $('[data-recado]');
+function frase() {
+  const { quem, cuidado, onde } = Object.fromEntries(new FormData(recado));
+  let t = `Oi, Celina! Quero uma consulta${quem ? ' ' + quem : ''}.`;
+  if (cuidado) t += cuidado === 'NS' ? ' Ainda não sei explicar o cuidado e preciso de ajuda.' : ` É sobre ${cuidado}.`;
+  if (onde) t += ` Prefiro atendimento ${onde}.`;
+  return t;
 }
-function passo() { quadro = 0; const d = alvo - pos; pos = Math.abs(d) < .002 || !suave ? alvo : pos + d * .1; pintar(); if (pos !== alvo) quadro = requestAnimationFrame(passo); }
-function ir(v, dedo) { if (dedo) tocou = true; alvo = Math.min(4, Math.max(0, v)); if (!quadro) quadro = requestAnimationFrame(passo); }
-regua.addEventListener('input', () => { const v = +regua.value; tocou = true; pos = v; alvo = v; pintar(); });
-regua.addEventListener('change', () => ir(Math.round(+regua.value), true));
-regua.addEventListener('keydown', (e) => { const p = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (p) { e.preventDefault(); ir(Math.round(alvo) + p, true); } });
-let ini = null;
-palco.addEventListener('pointerdown', (e) => { if (!e.target.closest('.regua')) ini = { x: e.clientX, p: pos }; });
-addEventListener('pointermove', (e) => { if (ini) ir(ini.p + (e.clientX - ini.x) / palco.clientWidth * 5, true); });
-for (const f of ['pointerup', 'pointercancel']) addEventListener(f, () => { if (ini) { ini = null; if (tocou) ir(Math.round(alvo)); } });
-new ResizeObserver(pintar).observe(palco); pintar();
-/* demonstração única: o dia passa e volta para a manhã */
-if (suave) [[900, 2], [2500, 0]].forEach(([t, v]) => setTimeout(() => { if (!tocou) ir(v); }, t));
+const escrever = () => { $('[data-frase]').textContent = frase(); };
+recado.addEventListener('change', escrever); addEventListener('pageshow', escrever);
+recado.addEventListener('submit', (e) => { e.preventDefault(); zap(frase()); });
 
-/* Cuidados: lista */
-const CUIDADOS = [
-  ['Curativos', 'Troca e avaliação de curativos de cirurgia, feridas e lesões de pele.', 'A orientação do médico e o material que você já tem em casa.'],
-  ['Medicação com receita', 'Aplicação de remédios e injeções na dose e no horário da receita.', 'A receita dentro da validade e os remédios na embalagem.'],
-  ['Depois da alta', 'Os primeiros dias de volta em casa, com as orientações do hospital colocadas em prática.', 'O resumo da alta e a data do próximo retorno.'],
-  ['Sondas e drenos', 'Cuidados, limpeza e observação, com atenção a qualquer mudança.', 'O pedido médico e a data da última troca.'],
-  ['Banho e mobilidade', 'Banho no leito, mudança de posição e apoio para levantar com segurança.', 'Roupa de cama limpa e espaço livre em volta da cama.'],
-  ['Orientação à família', 'O que fazer entre uma visita e outra, e quando procurar o médico.', 'Suas dúvidas anotadas e quem ajuda no dia a dia.'],
-];
-const lista = $('[data-cuidados]');
-CUIDADOS.forEach(([n, o, s], i) => {
-  const li = document.createElement('li');
-  li.innerHTML = `<button type="button" aria-controls="ficha-${i}">${n}</button><div class="ficha" id="ficha-${i}"><p>${o}</p><h3>Deixe separado</h3><p>${s}</p><button class="botao" type="button">Perguntar no WhatsApp</button></div>`;
-  li.firstChild.onclick = () => { const fecha = innerWidth < 900 && li.classList.contains('aberto'); abrir(fecha ? -1 : i); };
-  li.querySelector('.botao').onclick = () => zap(`Olá, Celina! Quero saber sobre ${n.toLowerCase()} em casa.`);
-  lista.append(li);
+/* Pedido de ligação */
+const ligar = $('[data-ligar]'), recebido = $('[data-recebido]');
+const regras = { nome: (v) => v.trim().length > 1, fone: (v) => /^\d{10,11}$/.test(v.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '')) };
+function conferir(n) { const c = ligar[n], ok = regras[n](c.value); c.setAttribute('aria-invalid', !ok); $(`#e-${n}`).hidden = ok; return ok; }
+for (const n in regras) ligar[n].addEventListener('input', () => ligar[n].getAttribute('aria-invalid') === 'true' && conferir(n));
+ligar.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ruins = Object.keys(regras).filter((n) => !conferir(n));
+  if (ruins.length) return ligar[ruins[0]].focus();
+  const novo = (t, x, o) => Object.assign(document.createElement(t), { textContent: x }, o);
+  const corrigir = novo('button', 'Voltar ao formulário', { type: 'button', className: 'corrigir', onclick: () => { recebido.hidden = true; ligar.hidden = false; ligar.nome.focus(); } });
+  recebido.replaceChildren(novo('h3', 'É assim que o pedido funciona'), novo('p', 'No site pronto, o WhatsApp abre com nome, telefone e horário já escritos. Nesta demonstração, nada foi enviado nem guardado.'), corrigir);
+  ligar.hidden = true; recebido.hidden = false; recebido.focus();
 });
-function abrir(i) { [...lista.children].forEach((li, n) => { li.classList.toggle('aberto', n === i); li.firstChild.setAttribute('aria-expanded', n === i); }); }
-abrir(0);
 
-/* Navbar: aberta no topo, recolhe no logo ao descer, abre ao subir, com mouse ou teclado */
-const nav = $('[data-navbar]'); let antes = scrollY;
-function rolar() { const y = scrollY, d = y - antes; if (y <= 24) nav.dataset.estado = 'topo'; else if (Math.abs(d) < 6) return; else nav.dataset.estado = d > 0 ? 'recolhida' : 'capsula'; antes = y; }
-const reabrir = () => { if (nav.dataset.estado === 'recolhida') nav.dataset.estado = 'capsula'; };
-nav.addEventListener('focusin', reabrir); nav.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && reabrir()); addEventListener('scroll', rolar, { passive: true }); rolar();
+
+/* Barrado: some ao descer, volta ao subir */
+const topo = $('[data-topo]'); let antes = scrollY;
+addEventListener('scroll', () => { const y = scrollY; if (y > 120 && Math.abs(y - antes) < 6) return; topo.classList.toggle('guardado', y > 120 && y > antes); antes = y; }, { passive: true });
+
+/* Botões do celular: aparecem fora da abertura, da conversa e do rodapé */
+const polegar = $('[data-polegar]'), vistos = new Set();
+polegar.classList.add('fora');
+const olho = new IntersectionObserver((es) => { es.forEach((e) => vistos[e.isIntersecting ? 'add' : 'delete'](e.target)); polegar.classList.toggle('fora', vistos.size > 0); }, { rootMargin: '0px 0px -25% 0px' });
+document.querySelectorAll('.sala-texto, #consulta, #ligar, #contato').forEach((e) => olho.observe(e));
+
+/* Artes vivas: peças recortadas da própria ilustração (img/NN-mexe.webp) e desenhos simples por cima */
+const peca = (n, w, h, x, y, r, classe, i = 0, pe = y) => `<g class="${classe}" style="--i:${i};transform-box:view-box;transform-origin:${x}px ${pe}px"><svg x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" viewBox="${x - r} ${y - r} ${2 * r} ${2 * r}" style="position:static;overflow:hidden"><image href="img/${n}-mexe.webp" width="${w}" height="${h}"/></svg></g>`;
+const coracao = (x, y, s, i, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="sobe" style="--i:${i};--x:${d}px" d="M0 14C-26-6-14-26 0-12 14-26 26-6 0 14z" fill="#DB5A42" stroke="#6B2F26" stroke-width="1.800"/></g>`;
+const vapor = (x, y, i, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="vapor" style="--i:${i}" d="M0 0c-9-14-5-24 1-36s4-22-2-36" fill="none" stroke="#FFFBEE" stroke-width="7" stroke-linecap="round"/></g>`;
+const petala = (x, y, s, i, q) => `<g transform="translate(${x} ${y}) scale(${s * 1.35})"><g class="cai" style="--i:${i};--y:${Math.round(q / 1.35)}px"><g fill="#F6C84F" stroke="#8A5A1C" stroke-width="1.300">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-9" rx="5.500" ry="8" transform="rotate(${a})"/>`).join('')}</g><circle r="4" fill="#C9762B"/></g></g>`;
+const FLORES = [[800, 173, 52], [1191, 304, 49], [1290, 407, 72], [1348, 519, 48], [1304, 902, 48], [1220, 1002, 76], [1120, 1076, 56], [800, 1160, 52], [510, 1091, 51], [397, 1017, 74], [302, 911, 50], [270, 477, 51], [340, 370, 74], [440, 282, 54]];
+const GESTOS = {
+  '01': [1600, 1067, () => peca('01', 1600, 1067, 338, 936, 130, 'respira', 0, 992) + peca('01', 1600, 1067, 925, 199, 30, 'bate', .2) + coracao(870, 590, 1.6, .1, -26) + coracao(910, 600, 1.2, .5, 30) + coracao(850, 600, 1.35, .95, 8)],
+  '02': [1600, 1600, () => [[960, 430, 1.7, 0, 420], [1130, 560, 1.5, .25, 400], [1290, 590, 1.9, .5, 330], [1400, 560, 1.5, .1, 420], [1220, 540, 1.4, .8, 480], [860, 300, 1.6, .6, 480], [1470, 600, 1.7, .9, 330]].map((p) => petala(...p)).join('')],
+  '03': [1600, 1067, () => vapor(800, 524, 0, 1.15) + vapor(836, 520, .3, 1.35) + vapor(872, 524, .6, 1.15) + vapor(818, 520, .9, 1.25) + vapor(856, 522, 1.2, 1.25)],
+  '04': [1600, 1067, () => [[340, 0], [362, .35], [350, .8], [1268, .2], [1290, .55], [1278, 1]].map(([x, i]) => vapor(x, 760, i, 1.1)).join('')],
+  '05': [1600, 1333, () => FLORES.map(([x, y, r], i) => peca('05', 1600, 1333, x, y, r, 'abre', i * .11)).join('')],
+  '06': [1600, 1067, () => peca('06', 1600, 1067, 1461, 784, 27, 'bate') + coracao(1440, 700, 1.3, .2, -22) + coracao(1478, 706, 1.05, .6, 20) + coracao(1455, 700, 1.15, 1, 0)],
+};
+/* ?animar no endereço mostra o movimento mesmo com as animações do sistema desligadas (só para prévia) */
+const previa = new URLSearchParams(location.search).has('animar');
+document.documentElement.classList.toggle('animar', previa);
+if (previa || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  /* as peças só carregam quando a arte está chegando na tela */
+  const perto = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target: a }) => {
+    if (!isIntersecting) return;
+    perto.unobserve(a);
+    const [w, h, desenho] = GESTOS[a.dataset.arte] || [];
+    if (desenho) a.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${desenho()}</svg>`);
+    let fim;
+    const viver = () => { if (a.classList.contains('viva')) return; a.classList.add('viva'); clearTimeout(fim); fim = setTimeout(() => a.classList.remove('viva'), 3300); };
+    a.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && viver());
+    a.addEventListener('click', viver);
+  }), { rootMargin: '300px' });
+  document.querySelectorAll('[data-arte]').forEach((a) => perto.observe(a));
+}
