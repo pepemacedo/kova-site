@@ -2,83 +2,224 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passo Manso, fisioterapia e pilates (demonstração)</title>
-<meta name="description" content="Fisioterapia e pilates com atendimento individual. Site de demonstração criado pela Kova.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#F2F1EE">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nicholas Cason Fisioterapeuta</title>
+<meta name="description" content="Nicholas Cason Narciso, fisioterapeuta em Campinas, Vinhedo e Valinhos. Atendimento na clínica e domiciliar para idosos e atletas amadores. CREFITO 389766-F.">
+<!-- Vitrine no site da Kova: os botões só mostram a mensagem e não abrem o WhatsApp -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F6F7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Nicholas Cason, fisioterapeuta em Campinas, Vinhedo e Valinhos">
+<meta property="og:description" content="Fisioterapia clínica e domiciliar para idosos e atletas amadores.">
+<link rel="icon" href="img/icone-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fontes/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/fira-sans-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../faixa.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=k1">
+<script src="../faixa.js" defer></script>
+<script src="main.js?v=k1" defer></script>
 </head>
 <body>
-<header class="site-header"><div class="wrap header-row">
-  <a class="marca" href="#topo" aria-label="Passo Manso, início"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#1E2A4A"/><path d="M12 42c8 0 8-20 18-20s8 20 22 14" fill="none" stroke="#EFB39B" stroke-width="6" stroke-linecap="round"/></svg><span>Passo Manso</span></a>
-  <nav class="main-nav" aria-label="Principal"><a href="#atendimentos">Atendimentos</a><a href="#primeira">Primeira visita</a><a href="#onde">Onde fica</a></nav>
-  <button type="button" class="btn btn-gold btn-sm" data-zap="Olá! Vi o site e quero agendar uma avaliação."><span>Agendar</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
-</div></header>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-<main id="topo">
-  <section class="hero wrap"><div class="hero-grid">
-    <div class="hero-copy">
-      <h1 class="display reveal-words"><span class="w">Movimento</span> <span class="w">sem</span> <span class="w hl">pressa,<svg class="swash" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26 C 60 14, 140 30, 200 18 S 280 16, 296 12 L 294 30 C 230 34, 150 38, 90 34 S 20 36, 6 36 Z"/></svg></span> <span class="w">no</span> <span class="w">seu</span> <span class="w">passo.</span></h1>
-      <p class="lead reveal">Fisioterapia e pilates com hora marcada e atenção individual, no Centro.</p>
-      <button type="button" class="btn btn-dark reveal" data-zap="Olá! Vi o site e quero agendar uma avaliação."><span>Agendar avaliação</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+<header class="barra">
+  <div class="barra-fixa" data-barra>
+    <div class="largura barra-linha">
+      <a class="marca" href="#inicio"><img src="img/logo-nicholas-cason.webp" width="790" height="162" alt="Nicholas Cason Fisioterapia, início"></a>
+      <nav aria-label="Principal">
+        <a href="#agendar">Atendimentos</a>
+        <a href="#para-quem">Para quem</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="sempre" href="#contato">Contato</a>
+      </nav>
     </div>
-    <figure class="hero-fig"><canvas id="heroCanvas" aria-label="Desenho em traços de duas pessoas sentadas, conversando" role="img"></canvas></figure>
-  </div></section>
+  </div>
+</header>
 
-  <section class="services wrap" id="atendimentos">
-    <h2 class="display section-title reveal">O que traz você até aqui?</h2>
-    <div class="svc-grid reveal">
-      <div class="svc-tabs" role="tablist" aria-label="Atendimentos">
-        <button type="button" class="svc-tab is-active" role="tab" id="tab-fisio" aria-selected="true" aria-controls="svc-panel" data-svc="fisio"><span>Fisioterapia</span></button>
-        <button type="button" class="svc-tab" role="tab" id="tab-pilates" aria-selected="false" aria-controls="svc-panel" data-svc="pilates" tabindex="-1"><span>Pilates</span></button>
-      </div>
-      <div class="svc-art"><canvas id="svcCanvas" role="img" aria-label="Desenho em traços de uma pessoa sentada"></canvas></div>
-      <div class="svc-card" id="svc-panel" role="tabpanel" aria-labelledby="tab-fisio" aria-live="polite">
-        <div class="svc-swap"><h3 class="display svc-title" data-field="title">Fisioterapia</h3><p class="svc-text" data-field="text"></p><ul class="svc-lista" data-field="lista"></ul></div>
-        <button type="button" class="btn btn-gold" data-zap="Olá! Vi o site e quero agendar uma avaliação." id="svc-cta"><span data-field="cta">Falar sobre fisioterapia</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
-      </div>
+<main id="conteudo">
+
+<!-- 1. TOPO -->
+<section class="topo" id="inicio">
+  <div class="topo-cena">
+  <div class="fundo-jardas" data-fundo aria-hidden="true"></div>
+  <div class="largura topo-grade">
+    <div class="topo-texto">
+      <h1>Fisioterapia clínica e domiciliar em Campinas, Vinhedo e Valinhos</h1>
+      <p class="assinatura">Cuidado com conhecimento</p>
+      <a class="btn btn-grande" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de agendar um atendimento."><span>Agendar pelo WhatsApp</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a>
     </div>
-  </section>
+    <div class="corrida">
+      <div class="painel" aria-hidden="true">
+        <span class="luzes" data-luzes><i></i><i></i><i></i><i></i><i></i></span>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path data-sinal d=""/></svg>
+        <span data-ritmo>Caminhando</span>
+      </div>
+      <svg class="cena" data-cena viewBox="20 0 540 381" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Desenho de uma pessoa que começa caminhando e, quando as luzes de largada apagam, termina correndo">
+      </svg>
+    </div>
+  </div>
+  </div>
+  <div class="campo" aria-hidden="true"><div class="pista" data-pista></div></div>
+</section>
 
-  <section class="primeira" id="primeira"><div class="wrap">
-    <h2 class="display section-title reveal">Como é a primeira visita.</h2>
-    <ol class="passos">
-      <li class="reveal"><h3>Conversa</h3><p>Você conta o que sente, sua rotina e o que gostaria de voltar a fazer.</p></li>
-      <li class="reveal"><h3>Avaliação</h3><p>A fisioterapeuta observa seus movimentos e explica o que encontrou.</p></li>
-      <li class="reveal"><h3>Plano</h3><p>Vocês combinam os próximos passos. Você decide se quer continuar.</p></li>
+<!-- 2. ATENDIMENTOS: três escolhas que montam a mensagem do WhatsApp -->
+<section class="secao" id="agendar">
+  <div class="largura">
+    <h2>Monte a jogada do seu atendimento</h2>
+    <p class="intro">Toque nas opções e a mensagem para o Nicholas fica pronta.</p>
+    <form class="pedido" data-pedido>
+      <div class="passos">
+        <fieldset>
+          <legend>Onde você quer ser atendido?</legend>
+          <div class="opcoes duas">
+            <label><input type="radio" name="onde" value="domiciliar"><span><b>Domiciliar</b>O Nicholas vai até você, em Campinas, Vinhedo ou Valinhos.</span></label>
+            <label><input type="radio" name="onde" value="clinica"><span><b>Na clínica</b>Você vai até a clínica.</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Em qual cidade você está?</legend>
+          <div class="opcoes tres">
+            <label><input type="radio" name="cidade" value="Campinas"><span><b>Campinas</b></span></label>
+            <label><input type="radio" name="cidade" value="Vinhedo"><span><b>Vinhedo</b></span></label>
+            <label><input type="radio" name="cidade" value="Valinhos"><span><b>Valinhos</b></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Para quem é o atendimento?</legend>
+          <div class="opcoes duas">
+            <label><input type="radio" name="quem" value="uma pessoa idosa"><span><b>Pessoa idosa</b></span></label>
+            <label><input type="radio" name="quem" value="um atleta amador"><span><b>Atleta amador</b></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="previa">
+        <svg class="prancheta" data-jogada="" viewBox="0 0 400 230" aria-hidden="true">
+          <path class="jardas" d="M0 46h400M0 92h400M0 138h400M0 184h400M130 40v12M270 40v12M130 86v12M270 86v12M130 132v12M270 132v12M130 178v12M270 178v12"/>
+          <g class="ida"><path class="rota" pathLength="1" d="M306 66H214C160 66 190 156 134 156H112"/><path class="ponta" d="m126 140-18 16 18 16"/></g>
+          <g class="vinda"><path class="rota" pathLength="1" d="M92 156h52c54 0 20-90 76-90h66"/><path class="ponta" d="m274 50 18 16-18 16"/></g>
+          <path class="xis" d="m318 50 32 32m0-32-32 32"/>
+          <circle class="bolinha" cx="66" cy="156" r="18"/><path class="casa" d="M36 154l30-26 30 26v30H36z"/>
+          <text x="334" y="112" text-anchor="middle">Nicholas</text><text x="24" y="212" data-voce>Você</text>
+        </svg>
+        <p class="legenda" data-legenda>Escolha onde quer ser atendido para ver a jogada.</p>
+        <h3>Sua mensagem</h3>
+        <p class="balao" data-mensagem aria-live="polite">Olá, Nicholas! Vi o seu site e gostaria de agendar um atendimento.</p>
+        <a class="btn btn-grande" data-enviar href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de agendar um atendimento."><span>Abrir no WhatsApp</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a>
+        <p class="nota">Você ainda pode mudar o texto antes de enviar.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 3. PARA QUEM -->
+<section class="secao secao-tom" id="para-quem">
+  <div class="largura">
+    <h2>Do dia a dia ao dia de jogo</h2>
+    <div class="publicos">
+    <article class="publico">
+      <svg viewBox="30 -4 370 390" data-desenho="levantar" role="img" aria-label="Desenho em três momentos: uma pessoa levanta da cadeira"></svg>
+      <div><h3>Idosos</h3>
+      <p>Fisioterapia com atenção ao ritmo de cada pessoa e às atividades do dia a dia, como caminhar, levantar e subir degraus.</p>
+      <p>Pode ser na clínica ou domiciliar.</p></div>
+    </article>
+    <article class="publico">
+      <svg viewBox="30 -4 370 390" data-desenho="volei" role="img" aria-label="Desenho em dois momentos: uma pessoa salta e ataca uma bola de vôlei"></svg>
+      <div><h3>Atletas amadores</h3>
+      <p>Para quem treina, corre ou joga por gosto.</p>
+      <p>O atendimento considera o seu esporte, a sua rotina de treinos e o que você precisa fazer com o corpo.</p></div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SOBRE -->
+<section class="secao" id="sobre">
+  <div class="largura blocos">
+    <div class="bloco foto"><img src="img/nicholas-narciso.webp" width="1100" height="1100" loading="lazy" alt="Nicholas Cason Narciso, de óculos e jaleco branco, sorrindo"></div>
+    <div class="bloco nome">
+      <h2>Nicholas Cason Narciso</h2>
+      <p>Fisioterapeuta<br>CREFITO 389766-F (SP)</p>
+    </div>
+    <div class="bloco graduacao">
+      <h3>Fisioterapia</h3>
+      <p>Formação na PUC‑Campinas</p>
+    </div>
+    <div class="bloco pos">
+      <svg viewBox="0 0 120 170" aria-hidden="true"><path d="M34 4h50l-8 58q-17 9-34 0Z"/><path d="M50 72h18c1 20-14 27-14 44 0 18 20 25 58 22l6 12c-56 9-88-4-88-34 0-22 20-26 20-44Z"/></svg>
+      <h3>Próteses, Órteses e Materiais Especiais</h3>
+      <p>Pós-graduação, Unyleya</p>
+    </div>
+    <div class="bloco historico">
+      <h3>Experiência</h3>
+      <ol class="experiencia" data-sequencia>
+      <li class="futuro"><span class="quando">A partir de 2027</span><div><b>Vôlei feminino de Valinhos</b>Fisioterapeuta do sub‑17 e do sub‑19</div><span class="estado">Em 2027</span></li>
+      <li class="agora"><span class="quando">2026 até hoje</span><div><b>SportsPhysio</b>Fisioterapeuta, Valinhos</div><span class="estado">Atual</span></li>
+      <li class="agora"><span class="quando">2022 até hoje</span><div><b>IPO</b>Fisioterapeuta, unidade Campinas</div><span class="estado">Atual</span></li>
+      <li><span class="quando">2020 a 2022</span><div><b>Centro de Qualidade de Vida</b>Estágio, Vinhedo</div><span class="estado">Concluído</span></li>
     </ol>
-    <p class="traga reveal"><b>Para trazer:</b> roupa confortável, meia antiderrapante e exames recentes, se tiver.</p>
-  </div></section>
-
-  <section class="duvidas wrap">
-    <h2 class="display section-title reveal">Antes de vir.</h2>
-    <div class="faq">
-      <details><summary>Preciso de pedido médico?</summary><p>Para a avaliação, não. Se você já tem um encaminhamento, traga com você.</p></details>
-      <details><summary>Nunca fiz pilates. Posso começar?</summary><p>Pode. Antes da primeira aula, a avaliação mostra por onde começar.</p></details>
-      <details><summary>Quantas pessoas ficam na sala?</summary><p>A fisioterapia é individual. No pilates, são até três pessoas por horário.</p></details>
-      <details><summary>Vocês dizem em quanto tempo vou melhorar?</summary><p>Não dá para prometer um prazo. O plano é revisto com você ao longo do caminho.</p></details>
     </div>
-  </section>
+    <div class="bloco regiao">
+      <h3>Onde atende</h3>
+      <svg class="radar" viewBox="0 0 400 400" role="img" aria-label="Radar com a posição aproximada de Campinas, Valinhos e Vinhedo">
+      <circle class="fundo" cx="200" cy="200" r="190"/>
+      <path class="grade" d="M10 200h380M200 10v380"/><circle class="grade" cx="200" cy="200" r="126"/><circle class="grade" cx="200" cy="200" r="63"/><g class="varredura"><path d="M200 200L167.0 12.9A190 190 0 0 1 200.0 10.0Z" opacity="0.80"/><path d="M200 200L135.0 21.5A190 190 0 0 1 167.0 12.9Z" opacity="0.71"/><path d="M200 200L105.0 35.5A190 190 0 0 1 135.0 21.5Z" opacity="0.62"/><path d="M200 200L77.9 54.5A190 190 0 0 1 105.0 35.5Z" opacity="0.53"/><path d="M200 200L54.5 77.9A190 190 0 0 1 77.9 54.5Z" opacity="0.44"/><path d="M200 200L35.5 105.0A190 190 0 0 1 54.5 77.9Z" opacity="0.36"/><path d="M200 200L21.5 135.0A190 190 0 0 1 35.5 105.0Z" opacity="0.27"/><path d="M200 200L12.9 167.0A190 190 0 0 1 21.5 135.0Z" opacity="0.18"/><path d="M200 200L10.0 200.0A190 190 0 0 1 12.9 167.0Z" opacity="0.09"/><path class="feixe" d="M200 200V10"/></g><circle class="borda" cx="200" cy="200" r="190"/>
+      <g class="cidade" style="--volta:0.899"><circle class="eco" cx="127" cy="101" r="26"/><path class="alvo" d="M114 101h7m12 0h7M127 88v7m0 12v7"/><circle class="ponto" cx="127" cy="101" r="6"/><text x="149" y="109">Campinas</text></g><g class="cidade" style="--volta:0.250"><circle class="eco" cx="220" cy="200" r="26"/><path class="alvo" d="M207 200h7m12 0h7M220 187v7m0 12v7"/><circle class="ponto" cx="220" cy="200" r="6"/><text x="242" y="208">Valinhos</text></g><g class="cidade" style="--volta:0.421"><circle class="eco" cx="250" cy="293" r="26"/><path class="alvo" d="M237 293h7m12 0h7M250 280v7m0 12v7"/><circle class="ponto" cx="250" cy="293" r="6"/><text x="272" y="301">Vinhedo</text></g>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DÚVIDAS -->
+<section class="secao secao-tom" id="duvidas">
+  <div class="largura duvidas">
+    <div><h2>Dúvidas</h2>
+    <p>Não achou a sua? Pergunte direto ao Nicholas.</p>
+    <a class="btn" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e tenho uma dúvida sobre o atendimento."><span>Tirar uma dúvida</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a></div>
+    <div class="faq">
+      <details><summary>Quais são os horários?</summary><div class="resposta"><p>Os horários são combinados pelo WhatsApp. Diga a sua cidade e os melhores dias para você.</p><a class="link" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de agendar um atendimento."><span>Consultar horários</span></a></div></details>
+      <details><summary>Quanto custa o atendimento?</summary><div class="resposta"><p>Os valores são informados pelo WhatsApp. Conte se você prefere atendimento na clínica ou domiciliar.</p><a class="link" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de mais informações sobre a fisioterapia."><span>Consultar valores</span></a></div></details>
+      <details><summary>Em quais cidades há atendimento domiciliar?</summary><div class="resposta"><p>Em Campinas, Vinhedo e Valinhos.</p></div></details>
+      <details><summary>O que não dá para resolver pelo WhatsApp?</summary><div class="resposta"><p>A conversa serve para informações e agendamento. Ela não substitui uma avaliação, por isso não envie exames nem laudos na primeira mensagem.</p><p>Em caso de emergência, ligue para o SAMU: 192.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTATO -->
+<section class="contato" id="contato">
+  <div class="largura contato-grade">
+    <div>
+      <h2>Fale com o Nicholas</h2>
+      <div class="acoes">
+        <a class="btn" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de agendar um atendimento."><span>Agendar atendimento</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a>
+        <a class="btn btn-giz" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de mais informações sobre a fisioterapia."><span>Pedir informações</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a>
+        <a class="btn btn-giz" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e tenho uma dúvida sobre o atendimento."><span>Tirar dúvidas sobre o atendimento</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Região</dt><dd>Campinas, Vinhedo e Valinhos</dd></div>
+    </dl>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer" id="onde"><div class="wrap">
-  <div class="foot-top"><p class="display foot-frase">Venha no seu passo.</p><button type="button" class="btn btn-gold" data-zap="Olá! Vi o site e quero agendar uma avaliação."><span>Agendar avaliação</span><i class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button></div>
-  <dl class="foot-grid">
-    <div><dt>Onde fica</dt><dd>Rua do Exemplo, 100<br>Centro</dd><dd><button type="button" class="foot-link" data-avisar="Esta é uma demonstração. No site pronto, este botão abre a rota no mapa.">Como chegar</button></dd></div>
-    <div><dt>Horários</dt><dd>Segunda a sexta, das&nbsp;7h às&nbsp;20h<br>Sábado, das 8h às 12h</dd></div>
-    <div><dt>WhatsApp</dt><dd>(00) 00000-0000</dd></div>
-    <div><dt>Responsável técnica</dt><dd>Nome Sobrenome<br>Crefito 000000-F</dd></div>
-  </dl>
-  <div class="foot-bottom"><span>© <span data-ano></span> Passo Manso</span><a href="#topo">Voltar ao início</a></div>
-</div></footer>
-<aside class="kova-faixa" aria-label="Sobre esta demonstração">
-  <p><span class="kova-longo">Demonstração criada pela Kova, com nome e dados fictícios</span><span class="kova-curto">Demonstração, dados fictícios</span></p>
+<footer class="rodape">
+  <div class="largura">
+    <div class="rodape-linha">
+      <p><b>Nicholas Cason Narciso</b><br>Fisioterapeuta, CREFITO 389766-F (SP)</p>
+      <p class="rodape-frase">Cuidado com conhecimento</p>
+      <a href="#inicio">Voltar ao início</a>
+    </div>
+    <p class="privacidade">Este site não usa cookies nem guarda os seus dados. © <span data-ano>2026</span></p>
+  </div>
+</footer>
+
+<div class="fixo" data-fixo><a class="btn" href="#contato" data-zap="Olá, Nicholas! Vi o seu site e gostaria de agendar um atendimento."><span>Agendar pelo WhatsApp</span><svg class="btn-sinal" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16h22l5-10 7 16 6-6h16l5-12 8 18 6-6h45"/></svg><i class="btn-seta" aria-hidden="true"></i></a></div>
+<aside class="kova-faixa" aria-label="Sobre este site">
+  <p><span class="kova-longo">Site criado pela Kova para Nicholas Cason, exibido com autorização</span><span class="kova-curto">Site criado pela Kova</span></p>
   <a href="/#portfolio">Voltar à Kova</a>
 </aside>
-<script src="../faixa.js" defer></script>
-<script src="main.js" defer></script>
 </body>
 </html>

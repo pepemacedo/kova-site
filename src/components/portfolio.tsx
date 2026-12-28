@@ -18,9 +18,9 @@ const PEDRA: Tema = { fundo: "bg-pedra text-tinta", suave: "bg-tinta/12", acento
 const MUSGO: Tema = { fundo: "bg-musgo text-osso", suave: "bg-osso/25", acento: "bg-osso", noAcento: "text-tinta", imagem: "bg-musgo-claro" };
 const ARDOSIA: Tema = { fundo: "bg-ardosia text-osso", suave: "bg-osso/20", acento: "bg-musgo-claro", noAcento: "text-tinta", imagem: "bg-pedra" };
 
-/** As demonstrações ficam em public/demonstracoes, com nomes fictícios. Site de cliente só entra com autorização. */
+/** As demonstrações ficam em public/demonstracoes, com nomes fictícios. Site de cliente só entra com autorização: o de fisioterapia é do Nicholas Cason (autorizado em 12/2026). */
 const PROJETOS: Projeto[] = [
-  { nome: "Fisioterapia e pilates", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/fisioterapia/capa.webp", link: "/demonstracoes/fisioterapia/" },
+  { nome: "Fisioterapia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/fisioterapia/capa.webp", link: "/demonstracoes/fisioterapia/" },
   { nome: "Psicologia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/psicologia/capa.webp", link: "/demonstracoes/psicologia/" },
   { nome: "Odontopediatria", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/odontopediatria/capa.webp", link: "/demonstracoes/odontopediatria/" },
   { nome: "Enfermagem em casa", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/enfermagem/capa.webp", link: "/demonstracoes/enfermagem/" },
@@ -175,7 +175,7 @@ export default function Portfolio() {
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-tinta pt-12 pb-9 text-osso shadow-funda md:pt-16 md:pb-11">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-14">
           <h2 className="text-[34px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">Exemplos de site para cada área da saúde.</h2>
-          <p className="text-osso/75">Abra uma demonstração e navegue como se fosse um paciente. Os nomes e dados são fictícios.</p>
+          <p className="text-osso/75">Abra um site e navegue como se fosse um paciente. O de fisioterapia é do Nicholas Cason, exibido com autorização. Nos outros, nomes e dados são fictícios.</p>
         </div>
 
         <div
@@ -233,7 +233,7 @@ export default function Portfolio() {
           <button type="button" onClick={() => girar(1)} aria-label="Próximo modelo" className={redondo}><Seta lado="dir" /></button>
         </div>
         <div className="mx-auto mt-9 max-w-6xl px-5 md:mt-11">
-          <h3 className="text-[20px] font-semibold tracking-[-.015em]">Demonstrações para abrir</h3>
+          <h3 className="text-[20px] font-semibold tracking-[-.015em]">Sites para abrir</h3>
           <ul className="mt-4 grid border-t border-osso/20 md:grid-cols-2 md:gap-x-10 md:border-0 lg:grid-cols-4">
             {ABERTOS.map((d) => (
               <li key={d.nome} className="border-b border-osso/20 md:border-t md:border-b-0">
