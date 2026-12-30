@@ -18,17 +18,23 @@ const PEDRA: Tema = { fundo: "bg-pedra text-tinta", suave: "bg-tinta/12", acento
 const MUSGO: Tema = { fundo: "bg-musgo text-osso", suave: "bg-osso/25", acento: "bg-osso", noAcento: "text-tinta", imagem: "bg-musgo-claro" };
 const ARDOSIA: Tema = { fundo: "bg-ardosia text-osso", suave: "bg-osso/20", acento: "bg-musgo-claro", noAcento: "text-tinta", imagem: "bg-pedra" };
 
-/** As demonstrações ficam em public/demonstracoes, com nomes fictícios. Site de cliente só entra com autorização: o de fisioterapia é do Nicholas Cason (autorizado em 12/2026). */
+/** As demonstrações ficam em public/demonstracoes, com nomes fictícios. Site real só entra com autorização: Nicholas Cason e Caroline Macedo (12/2026). O da Caroline já está no ar e abre em outra aba. */
 const PROJETOS: Projeto[] = [
-  { nome: "Fisioterapia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/fisioterapia/capa.webp", link: "/demonstracoes/fisioterapia/" },
+  { nome: "Fisioterapia em casa", frase: "", tema: CLARO, modelo: "foto", imagem: "/portfolio/caroline-macedo.webp", link: "https://carolinemacedo.com.br/" },
   { nome: "Psicologia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/psicologia/capa.webp", link: "/demonstracoes/psicologia/" },
   { nome: "Odontopediatria", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/odontopediatria/capa.webp", link: "/demonstracoes/odontopediatria/" },
+  { nome: "Fisioterapia", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/fisioterapia/capa.webp", link: "/demonstracoes/fisioterapia/" },
   { nome: "Enfermagem em casa", frase: "", tema: CLARO, modelo: "foto", imagem: "/demonstracoes/enfermagem/capa.webp", link: "/demonstracoes/enfermagem/" },
   { nome: "Link na bio", frase: "Seus contatos em um lugar só.", tema: ARDOSIA, modelo: "bio" },
   { nome: "Medicina", frase: "Consulta com hora marcada e tempo de conversa.", tema: CLARO, modelo: "retrato" },
   { nome: "Nutrição", frase: "Alimentação que cabe na sua rotina.", tema: MUSGO, modelo: "foto" },
   { nome: "Fonoaudiologia", frase: "Voz, fala e escuta, com calma.", tema: PEDRA, modelo: "lista" },
 ];
+const externo = (link: string) => link.startsWith("https://");
+const abrir = (link: string) => {
+  if (externo(link)) window.open(link, "_blank", "noopener");
+  else window.location.href = link;
+};
 const ABERTOS = PROJETOS.filter((p) => p.link);
 const TOTAL = PROJETOS.length;
 const PASSO = 360 / TOTAL;
@@ -175,7 +181,7 @@ export default function Portfolio() {
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-tinta pt-12 pb-9 text-osso shadow-funda md:pt-16 md:pb-11">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-14">
           <h2 className="text-[34px] leading-[1.08] font-semibold tracking-[-.025em] text-balance md:text-[44px]">Exemplos de site para cada área da saúde.</h2>
-          <p className="text-osso/75">Abra um site e navegue como se fosse um paciente. O de fisioterapia é do Nicholas Cason, exibido com autorização. Nos outros, nomes e dados são fictícios.</p>
+          <p className="text-osso/75">Abra um site e navegue como se fosse um paciente. Os de fisioterapia são da Caroline Macedo e do Nicholas Cason, exibidos com autorização. Nos outros, nomes e dados são fictícios.</p>
         </div>
 
         <div
@@ -195,9 +201,10 @@ export default function Portfolio() {
             const andou = s.arrasto?.andou;
             soltar();
             const i = Number((e.target as HTMLElement).closest<HTMLElement>("[data-card]")?.dataset.card ?? -1);
-            if (!andou && i >= 0) {
+            if (!andou && i >= 0 && e.button === 0) {
               // o card da frente abre a demonstração; os outros vêm para a frente
-              if (i === frente && PROJETOS[i].link) window.location.href = PROJETOS[i].link;
+              const { link } = PROJETOS[i];
+              if (i === frente && link) abrir(link);
               else trazer(i);
             }
           }}
@@ -234,11 +241,11 @@ export default function Portfolio() {
         </div>
         <div className="mx-auto mt-9 max-w-6xl px-5 md:mt-11">
           <h3 className="text-[20px] font-semibold tracking-[-.015em]">Sites para abrir</h3>
-          <ul className="mt-4 grid border-t border-osso/20 md:grid-cols-2 md:gap-x-10 md:border-0 lg:grid-cols-4">
+          <ul className="mt-4 grid border-t border-osso/20 md:grid-cols-2 md:gap-x-10 md:border-0 xl:grid-cols-[1.25fr_1fr_1.05fr_1fr_1.25fr] xl:gap-x-6">
             {ABERTOS.map((d) => (
               <li key={d.nome} className="border-b border-osso/20 md:border-t md:border-b-0">
-                <a href={d.link} className="group flex min-h-14 items-center justify-between gap-4 transition-colors duration-300 hover:text-musgo-claro">
-                  {d.nome}
+                <a href={d.link} {...(externo(d.link!) && { target: "_blank", rel: "noopener" })} className="group flex min-h-14 items-center justify-between gap-4 transition-colors duration-300 hover:text-musgo-claro">
+                  <span>{d.nome}{externo(d.link!) && <span className="sr-only"> (abre em outra aba)</span>}</span>
                   <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 fill-none stroke-musgo-claro stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1"><path d="m8 3 9 9-9 9" /></svg>
                 </a>
               </li>

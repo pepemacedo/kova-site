@@ -33,7 +33,7 @@ Feita em React + TypeScript + Tailwind CSS 4 (Vite), com desenvolvimento assisti
 
 Domínio: https://kovatechnologies.com.br (se mudar, atualize `index.html`, `public/robots.txt` e `public/sitemap.xml`).
 
-Os cartões do portfólio são exemplos ilustrativos, não projetos de clientes.
+No portfólio, os sites de Caroline Macedo e Nicholas Cason são reais e aparecem com autorização. Os outros são demonstrações fictícias ou cartões ilustrativos.
 
 ## Publicar
 
