@@ -18,7 +18,7 @@ export default function WhatsAppFlutuante() {
       href={WHATSAPP}
       target="_blank"
       rel="noopener"
-      aria-label="Falar com a Kova no WhatsApp"
+      aria-label="Falar no WhatsApp com a Kova"
       inert={oculto}
       className={`whats-flutuante botao botao-musgo ${oculto ? "whats-oculto" : ""}`}
     >
