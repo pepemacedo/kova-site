@@ -22,6 +22,16 @@ function conferirAcessibilidade() {
   });
 }
 
+// O texto entra com fade. No meio dele o axe mede um contraste que não é o final e acusa erro que não existe.
+function esperarAnimacoes() {
+  cy.document().should((doc) => {
+    const emAndamento = doc
+      .getAnimations()
+      .filter((a) => a.playState === "running" && Number.isFinite(a.effect.getComputedTiming().endTime));
+    expect(emAndamento, "animações de entrada em andamento").to.have.length(0);
+  });
+}
+
 describe("Acessibilidade", () => {
   PAGINAS.forEach((caminho) => {
     TELAS.forEach(({ nome, largura, altura }) => {
@@ -29,6 +39,7 @@ describe("Acessibilidade", () => {
         cy.viewport(largura, altura);
         cy.visit(caminho);
         cy.get("h1").should("be.visible");
+        esperarAnimacoes();
         conferirAcessibilidade();
       });
     });
