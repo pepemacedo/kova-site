@@ -28,3 +28,8 @@ dist-ssr
 
 # cache local da Cloudflare
 .wrangler/
+
+# Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/

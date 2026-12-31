@@ -1,0 +1,35 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx cypress install
+      - run: npm run lint
+      - run: npm run build
+      - name: Cypress
+        run: |
+          npm run preview -- --port 4173 --strictPort &
+          curl --retry 20 --retry-delay 1 --retry-connrefused -sSf -o /dev/null http://localhost:4173
+          npm test
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: prints-das-falhas
+          path: cypress/screenshots
+          if-no-files-found: ignore

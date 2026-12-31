@@ -18,6 +18,15 @@ Feita em React + TypeScript + Tailwind CSS 4 (Vite), com desenvolvimento assisti
 - `npm run typecheck`
 - `npm run lint`
 - `npm run build`
+- `npm test`: testes com Cypress (antes, rode `npm run build` e deixe `npm run preview` aberto em outro terminal)
+
+Os testes ficam em `cypress/e2e` e rodam no GitHub Actions a cada push na `main` e a cada pull request:
+
+| Arquivo | O que confere |
+|---|---|
+| `contato.cy.js` | número e mensagem do WhatsApp em `/`, `/insta` e `/whats`; botão flutuante |
+| `paginas.cy.js` | páginas e demonstrações abrem no celular e no computador, sem rolagem lateral |
+| `acessibilidade.cy.js` | nenhum problema grave ou crítico apontado pelo axe na página inicial e na de privacidade |
 
 ## Estrutura
 - `src/App.tsx`: página
